@@ -68,7 +68,7 @@ public final class CrimsonEssentials extends JavaPlugin implements Listener, Tab
             "god", "vanish", "freeze", "invsee", "clear",
             "kick", "ban", "tempban", "unban", "banip", "tempbanip", "unbanip", "mute", "tempmute", "unmute",
             "setjail", "jail", "unjail", "warn", "warnings", "clearwarnings", "whois",
-            "broadcast", "hat", "afk", "nick", "suicide", "ping", "playtime", "seen", "ptime", "pweather", "server", "ereload"
+            "broadcast", "hat", "afk", "nick", "suicide", "ping", "playtime", "seen", "ptime", "pweather", "server", "website", "discord", "vote", "ereload"
     };
 
     @Override
@@ -373,6 +373,9 @@ public final class CrimsonEssentials extends JavaPlugin implements Listener, Tab
             case "sell" -> handleSell(player);
             case "ah" -> auctions.handleCommand(player, args);
             case "server" -> { if (args.length < 1) player.sendMessage(msgRaw("&7Usage: &#FFB800/server <name>")); else proxy.sendPlayerToServer(player, args[0]); }
+            case "website" -> suite.handleWebsiteLink(player, "website", "Crimson Rift Website");
+            case "discord" -> suite.handleWebsiteLink(player, "discord", "Crimson Rift Discord");
+            case "vote" -> suite.handleWebsiteLink(player, "vote", "Crimson Rift Vote");
             case "kit" -> handleKit(player, args);
             case "kits" -> handleListKits(player);
             case "createkit" -> handleCreateKit(player, args);
