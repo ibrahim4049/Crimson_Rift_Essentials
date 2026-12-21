@@ -57,6 +57,12 @@ storage:
 proxy:
   enabled: false                 # Set true on BungeeCord / Velocity networks
 
+links:
+  website: "https://crimson-rift.vercel.app/"
+  discord: "https://discord.gg/crimsonrift"
+  vote: "https://crimson-rift.vercel.app/vote"
+  back-command: "/menu"
+
 auction:
   max-listings-per-player: 5
 
