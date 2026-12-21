@@ -282,6 +282,14 @@ commands:
     usage: "/pweather <sun|rain|reset>"
   server:
     usage: "/server <name>"
+  website:
+    usage: "/website"
+    aliases: [web, site, store, shop]
+  discord:
+    usage: "/discord"
+    aliases: [dc]
+  vote:
+    usage: "/vote"
   ereload:
     usage: "/ereload"
     permission: crimsonessentials.admin
