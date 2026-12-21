@@ -1,6 +1,9 @@
 package cloud.enderman.crimsonrift.essentials;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.inventory.Book;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import org.bukkit.*;
 import org.bukkit.command.CommandSender;
 import org.bukkit.enchantments.Enchantment;
@@ -601,5 +604,30 @@ public class SuiteFeatures implements Listener {
         Player t = Bukkit.getPlayerExact(args[0]);
         if (t == null) { p.sendMessage(msgRaw("&#FF1E42Player not found.")); return; }
         p.openInventory(t.getEnderChest());
+    }
+
+    public void openLinkBook(Player p, String label, String url, String backCommand) {
+        String shortUrl = url.length() > 80 ? url.substring(0, 77) + "..." : url;
+        Component page = Component.empty()
+                .append(ColorUtil.color("&0Opening link:\n\n"))
+                .append(ColorUtil.color("&0➤ "))
+                .append(ColorUtil.color("&#00AAAA" + shortUrl)
+                        .clickEvent(ClickEvent.openUrl(url))
+                        .hoverEvent(HoverEvent.showText(ColorUtil.color("&#38D399Click to open " + label))))
+                .append(Component.text("\n\n"))
+                .append(ColorUtil.color("&#22AA22[Move to website]")
+                        .clickEvent(ClickEvent.openUrl(url))
+                        .hoverEvent(HoverEvent.showText(ColorUtil.color("&#38D399Open in your browser"))))
+                .append(Component.text("\n\n"))
+                .append(ColorUtil.color("&#FF3333[Come back]")
+                        .clickEvent(ClickEvent.runCommand(backCommand))
+                        .hoverEvent(HoverEvent.showText(ColorUtil.color("&7Return"))));
+        p.openBook(Book.book(ColorUtil.color("&#FF1E42" + label), Component.text("Crimson Rift"), page));
+    }
+
+    public void handleWebsiteLink(Player p, String configKey, String label) {
+        String url = plugin.getConfig().getString("links." + configKey, "https://crimson-rift.vercel.app/");
+        String backCmd = plugin.getConfig().getString("links.back-command", "/menu");
+        openLinkBook(p, label, url, backCmd);
     }
 }
