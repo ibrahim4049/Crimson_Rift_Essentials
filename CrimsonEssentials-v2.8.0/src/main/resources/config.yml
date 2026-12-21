@@ -1,0 +1,113 @@
+# ✦ CrimsonEssentials v2.8.0 Config (Paper 1.21.11 | Soft-Depend Vault & PlaceholderAPI) ✦
+
+settings:
+  lobby-world: "lobby"
+  tpa-timeout-seconds: 60
+  max-homes: 3                   # Fallback if player has no crimsonessentials.homes.<N> permission
+  teleport-warmup-seconds: 3     # Set 0 for instant teleports (admins bypass)
+  combat-tag-seconds: 10         # Blocks teleport commands during PvP (admins bypass)
+  afk-timeout-minutes: 5         # Auto-AFK idle timer (0 to disable)
+  rtp-world: "survival"
+  rtp-max-radius: 2500
+  rtp-cooldown-seconds: 60
+
+chat:
+  slowmode-seconds: 2
+  anti-spam-duplicate: true
+  anti-ad: true
+  anti-swear: true
+  blocked-words:
+    - "fuck"
+    - "shit"
+    - "bitch"
+
+join-quit:
+  enabled: true
+  join-message: "&#38D399+ &7{player} &8joined Crimson Rift!"
+  quit-message: "&#FF1E42- &7{player} &8left the server."
+  death-message: "&#FF6B35☠ &7{death}"
+
+first-join:
+  enabled: true
+  broadcast: "&#FFB800&l✦ &#38D399Welcome &#FFB800{player} &7to &#FF1E42Crimson Rift&7 for the first time!"
+  kit: "starter"
+
+disabled-commands-per-world:
+  lobby:
+    - "rtp"
+    - "sethome"
+    - "sell"
+  bedwars:
+    - "rtp"
+    - "sethome"
+    - "home"
+    - "tpa"
+    - "fly"
+
+storage:
+  type: "yaml"                   # yaml | sqlite | mysql | mariadb
+  sqlite-file: "crimsonessentials.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "crimsonessentials"
+    username: "root"
+    password: ""
+
+proxy:
+  enabled: false                 # Set true on BungeeCord / Velocity networks
+
+auction:
+  max-listings-per-player: 5
+
+economy:
+  starting-balance: 100.0
+  symbol: "$"
+
+sell-prices:
+  DIAMOND: 25.0
+  EMERALD: 18.0
+  GOLD_INGOT: 8.0
+  IRON_INGOT: 4.0
+  COPPER_INGOT: 1.5
+  NETHERITE_INGOT: 120.0
+  COAL: 1.0
+  REDSTONE: 1.0
+  LAPIS_LAZULI: 1.5
+  QUARTZ: 2.0
+  WHEAT: 0.75
+  CARROT: 0.75
+  POTATO: 0.75
+  SUGAR_CANE: 1.0
+  COBBLESTONE: 0.25
+
+discord-webhook:
+  enabled: false
+  url: ""
+
+messages:
+  prefix: "&#FF1E42&l✦ ᴄʀɪᴍꜱᴏɴ &8» &r"
+  no-permission: "&#FF1E42You do not have permission."
+  player-not-found: "&#FF1E42Player not found or offline."
+  tpa-self: "&#FF1E42You cannot send a TPA request to yourself."
+  tpa-sent: "&#38D399Teleport request sent to &#FFB800{player}&7. Expires in 60s."
+  tpa-none: "&#FF1E42You have no pending teleport requests."
+  tpa-accepted: "&#38D399Teleport request accepted!"
+  tpa-denied: "&#FF6B35Teleport request denied."
+  tpa-expired: "&#FF6B35Teleport request expired."
+  lobby-tp: "&#38D399Teleported to &#FF1E42Lobby&7."
+  lobby-missing: "&#FF1E42Lobby world not found!"
+  spawn-tp: "&#38D399Teleported to Spawn."
+  spawn-set: "&#38D399Server spawn updated!"
+  home-set: "&#38D399Home &#FFB800{name} &7saved."
+  home-tp: "&#38D399Teleported to home &#FFB800{name}&7."
+  home-deleted: "&#FF6B35Deleted home &#FFB800{name}&7."
+  home-missing: "&#FF1E42Home &#FFB800{name} &7not found."
+  home-limit: "&#FF1E42You reached your limit of &#FFB800{max} &7homes."
+  warp-set: "&#38D399Warp &#FFB800{name} &7created."
+  warp-tp: "&#38D399Teleported to warp &#FFB800{name}&7."
+  warp-deleted: "&#FF6B35Deleted warp &#FFB800{name}&7."
+  warp-missing: "&#FF1E42Warp &#FFB800{name} &7not found."
+  back-tp: "&#38D399Returned to your previous location."
+  back-none: "&#FF1E42No previous location saved."
+  reloaded: "&#38D399CrimsonEssentials reloaded!"

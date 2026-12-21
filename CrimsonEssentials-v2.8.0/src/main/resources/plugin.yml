@@ -1,0 +1,120 @@
+name: CrimsonEssentials
+version: '2.8.0'
+softdepend: [Vault, PlaceholderAPI]
+main: cloud.enderman.crimsonrift.essentials.CrimsonEssentials
+api-version: '1.21'
+author: Crimson Rift
+description: All-in-one lightweight Essentials suite for Crimson Rift (Paper 1.21.11).
+
+commands:
+  tpa: { usage: /tpa <player> }
+  tpaccept: { usage: /tpaccept, aliases: [tpyes] }
+  tpdeny: { usage: /tpdeny, aliases: [tpno] }
+  tphere: { usage: /tphere <player>, permission: crimsonessentials.admin }
+  tp: { usage: /tp <player> [target], permission: crimsonessentials.admin }
+  tpall: { usage: /tpall, permission: crimsonessentials.admin }
+  rtp: { usage: /rtp }
+  top: { usage: /top, permission: crimsonessentials.admin }
+  jump: { usage: /jump, permission: crimsonessentials.admin }
+  near: { usage: /near [radius] }
+  lobby: { usage: /lobby, aliases: [hub, l] }
+  spawn: { usage: /spawn }
+  setspawn: { usage: /setspawn, permission: crimsonessentials.admin }
+  sethome: { usage: /sethome [name] }
+  home: { usage: /home [name] }
+  delhome: { usage: /delhome <name> }
+  homes: { usage: /homes }
+  warp: { usage: /warp <name> }
+  setwarp: { usage: /setwarp <name>, permission: crimsonessentials.admin }
+  delwarp: { usage: /delwarp <name>, permission: crimsonessentials.admin }
+  warps: { usage: /warps }
+  warpsgui: { usage: /warpsgui }
+  back: { usage: /back }
+  bal: { usage: /bal [player], aliases: [balance, money] }
+  pay: { usage: /pay <player> <amount> }
+  eco: { usage: /eco <give|take|set> <player> <amount>, permission: crimsonessentials.admin }
+  baltop: { usage: /baltop }
+  baltopgui: { usage: /baltopgui }
+  sell: { usage: /sell }
+  ah: { usage: /ah [sell <price>], aliases: [auction] }
+  trade: { usage: /trade <player> }
+  tradeaccept: { usage: /tradeaccept }
+  kit: { usage: /kit [name] }
+  kits: { usage: /kits }
+  kitsgui: { usage: /kitsgui }
+  createkit: { usage: /createkit <name> <cooldown_seconds>, permission: crimsonessentials.admin }
+  delkit: { usage: /delkit <name>, permission: crimsonessentials.admin }
+  fly: { usage: /fly [player], permission: crimsonessentials.admin }
+  heal: { usage: /heal [player], permission: crimsonessentials.admin }
+  feed: { usage: /feed [player], permission: crimsonessentials.admin }
+  gm: { usage: /gm <s|c|a|sp> [player], permission: crimsonessentials.admin }
+  speed: { usage: /speed <0-10>, permission: crimsonessentials.admin }
+  enderchest: { usage: /enderchest, aliases: [ec] }
+  ecsee: { usage: /ecsee <player>, permission: crimsonessentials.admin }
+  workbench: { usage: /workbench, aliases: [craft, wb] }
+  anvil: { usage: /anvil }
+  loom: { usage: /loom }
+  smithing: { usage: /smithing }
+  trash: { usage: /trash, aliases: [disposal] }
+  condense: { usage: /condense }
+  fix: { usage: /fix, aliases: [repair], permission: crimsonessentials.admin }
+  give: { usage: /give <player> <material> [amount], aliases: [i], permission: crimsonessentials.admin }
+  skull: { usage: /skull [player], permission: crimsonessentials.admin }
+  enchant: { usage: /enchant <name> [level], permission: crimsonessentials.admin }
+  itemname: { usage: /itemname <name>, permission: crimsonessentials.admin }
+  lore: { usage: /lore <line1 | line2>, permission: crimsonessentials.admin }
+  ext: { usage: /ext [player], permission: crimsonessentials.admin }
+  burn: { usage: /burn <player> [seconds], permission: crimsonessentials.admin }
+  sudo: { usage: /sudo <player> <command|c:chat>, permission: crimsonessentials.admin }
+  msg: { usage: /msg <player> <message>, aliases: [tell, w, m] }
+  r: { usage: /r <message> }
+  mail: { usage: /mail <read|clear|send <player> <msg>> }
+  ignore: { usage: /ignore <player> }
+  socialspy: { usage: /socialspy, permission: crimsonessentials.admin }
+  sc: { usage: /sc [message], aliases: [staffchat], permission: crimsonessentials.admin }
+  clearchat: { usage: /clearchat, aliases: [cc], permission: crimsonessentials.admin }
+  mutechat: { usage: /mutechat, aliases: [mc], permission: crimsonessentials.admin }
+  report: { usage: /report <player> <reason> }
+  reports: { usage: /reports [clear], permission: crimsonessentials.admin }
+  god: { usage: /god [player], permission: crimsonessentials.admin }
+  vanish: { usage: /vanish, aliases: [v], permission: crimsonessentials.admin }
+  freeze: { usage: /freeze <player>, permission: crimsonessentials.admin }
+  invsee: { usage: /invsee <player>, permission: crimsonessentials.admin }
+  clear: { usage: /clear [player], permission: crimsonessentials.admin }
+  kick: { usage: /kick <player> [reason], permission: crimsonessentials.admin }
+  ban: { usage: /ban <player> [reason], permission: crimsonessentials.admin }
+  tempban: { usage: /tempban <player> <duration> [reason], permission: crimsonessentials.admin }
+  unban: { usage: /unban <player>, permission: crimsonessentials.admin }
+  banip: { usage: /banip <player|ip> [reason], permission: crimsonessentials.admin }
+  tempbanip: { usage: /tempbanip <player|ip> <duration> [reason], permission: crimsonessentials.admin }
+  unbanip: { usage: /unbanip <ip>, permission: crimsonessentials.admin }
+  mute: { usage: /mute <player> [reason], permission: crimsonessentials.admin }
+  tempmute: { usage: /tempmute <player> <duration> [reason], permission: crimsonessentials.admin }
+  unmute: { usage: /unmute <player>, permission: crimsonessentials.admin }
+  setjail: { usage: /setjail, permission: crimsonessentials.admin }
+  jail: { usage: /jail <player> [duration] [reason], permission: crimsonessentials.admin }
+  unjail: { usage: /unjail <player>, permission: crimsonessentials.admin }
+  warn: { usage: /warn <player> [reason], permission: crimsonessentials.admin }
+  warnings: { usage: /warnings <player>, permission: crimsonessentials.admin }
+  clearwarnings: { usage: /clearwarnings <player>, permission: crimsonessentials.admin }
+  whois: { usage: /whois <player>, permission: crimsonessentials.admin }
+  broadcast: { usage: /broadcast <message>, aliases: [bc], permission: crimsonessentials.admin }
+  hat: { usage: /hat }
+  afk: { usage: /afk }
+  nick: { usage: /nick <name|off>, permission: crimsonessentials.admin }
+  suicide: { usage: /suicide }
+  ping: { usage: /ping [player] }
+  playtime: { usage: /playtime [player] }
+  seen: { usage: /seen <player> }
+  ptime: { usage: /ptime <day|night|reset> }
+  pweather: { usage: /pweather <sun|rain|reset> }
+  server: { usage: /server <name> }
+  ereload: { usage: /ereload, permission: crimsonessentials.admin }
+
+permissions:
+  crimsonessentials.admin:
+    description: Staff commands for CrimsonEssentials.
+    default: op
+  crimsonessentials.use:
+    description: Default player commands for CrimsonEssentials.
+    default: true
