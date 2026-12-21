@@ -312,7 +312,7 @@ public final class CrimsonEssentials extends JavaPlugin implements Listener, Tab
         String cmd = command.getName().toLowerCase();
         switch (cmd) {
             case "ereload" -> { if (!requireAdmin(sender)) return true; reloadConfig(); store.reload(); punishments.reload(); economy.reload(); kits.reload(); auctions.reload(); offlineInvs.reload(); proxy.reload(); db.init(); sender.sendMessage(msg("reloaded")); return true; }
-            case "broadcast" -> { if (requireAdmin(sender) && args.length >= 1) String bcText = String.join(" ", args); Bukkit.getServer().sendMessage(ColorUtil.color("&#FF1E42&l✦ ᴀɴɴᴏᴜɴᴄᴇᴍᴇɴᴛ &8» &f" + bcText)); proxy.broadcastCrossServer("bc", bcText); else if (args.length < 1) sender.sendMessage(msgRaw("&7Usage: &#FFB800/bc <message>")); return true; }
+            case "broadcast" -> { if (requireAdmin(sender) && args.length >= 1) { String bcText = String.join(" ", args); Bukkit.getServer().sendMessage(ColorUtil.color("&#FF1E42&l✦ ᴀɴɴᴏᴜɴᴄᴇᴍᴇɴᴛ &8» &f" + bcText)); proxy.broadcastCrossServer("bc", bcText); } else if (args.length < 1) { sender.sendMessage(msgRaw("&7Usage: &#FFB800/bc <message>")); } return true; }
             case "kick" -> { handleKick(sender, args); return true; }
             case "ban" -> { handleBan(sender, args, false); return true; }
             case "tempban" -> { handleBan(sender, args, true); return true; }
